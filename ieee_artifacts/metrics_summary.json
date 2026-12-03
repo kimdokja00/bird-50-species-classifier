@@ -1,0 +1,55 @@
+{
+  "dataset": {
+    "train": 7826,
+    "validation": 250,
+    "test": 250
+  },
+  "num_classes": 50,
+  "baseline": {
+    "epochs": 3,
+    "train_seconds": 175.0,
+    "accuracy": 0.868,
+    "top5_accuracy": 0.972,
+    "macro_f1": 0.8667
+  },
+  "finetuned": {
+    "epochs": 6,
+    "train_seconds": 459.34,
+    "accuracy": 0.988,
+    "top5_accuracy": 1.0,
+    "macro_precision": 0.99,
+    "macro_recall": 0.988,
+    "macro_f1": 0.9879,
+    "weighted_f1": 0.9879
+  },
+  "top_confused_pairs": [
+    {
+      "true_species": "BLACK-CAPPED CHICKADEE",
+      "predicted_species": "AMERICAN GOLDFINCH",
+      "errors": 1
+    },
+    {
+      "true_species": "DALMATIAN PELICAN",
+      "predicted_species": "SNOWY OWL",
+      "errors": 1
+    },
+    {
+      "true_species": "EMU",
+      "predicted_species": "OSTRICH",
+      "errors": 1
+    }
+  ],
+  "deployment_benchmark": {
+    "pytorch_cpu": {
+      "mean_ms": 101.48,
+      "p95_ms": 124.1
+    },
+    "onnx_cpu": {
+      "mean_ms": 66.98,
+      "p95_ms": 84.89
+    },
+    "max_logit_diff": 4e-06,
+    "safetensors_mb": 29.97,
+    "onnx_mb": 29.65
+  }
+}

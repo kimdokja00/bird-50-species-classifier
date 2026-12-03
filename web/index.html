@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bird Species Classifier</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 7h.01" />
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+            <path d="m20 7 2 .5-2 .5" />
+            <path d="M10 18v3" />
+            <path d="M14 17.75V21" />
+            <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+          </svg>
+        </div>
+        <div>
+          <h1>Bird Species Classifier</h1>
+          <p class="subtitle" id="model-subtitle">Local EfficientNet-B2 inference</p>
+        </div>
+      </div>
+
+      <div class="status-pill" id="server-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="server-status-text">Checking model&hellip;</span>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <section class="panel upload-panel" aria-labelledby="upload-heading">
+        <div class="panel-header">
+          <h2 id="upload-heading">Specimen Photo</h2>
+          <div class="controls-row">
+            <label class="select-wrap" for="top-k-select">
+              <span>Top</span>
+              <select id="top-k-select" aria-label="Number of predictions to return">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-secondary" id="clear-btn" disabled>Clear</button>
+          </div>
+        </div>
+
+        <div
+          class="dropzone"
+          id="dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="Drop a bird image here, click to browse, or paste from clipboard"
+        >
+          <input
+            type="file"
+            id="file-input"
+            accept="image/*"
+            hidden
+          >
+
+          <div class="dropzone-empty" id="dropzone-empty">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-title">Drop a bird photo here</p>
+            <p class="drop-hint">Click to browse local files or press <kbd>Ctrl+V</kbd> to paste an image.</p>
+            <span class="btn btn-primary browse-label">Choose Image</span>
+          </div>
+
+          <div class="preview-stage" id="preview-stage" hidden>
+            <img id="preview-image" alt="Selected bird specimen preview">
+            <div class="preview-meta">
+              <span id="file-name" class="file-name"></span>
+              <span id="image-dimensions" class="meta-badge"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="panel-header">
+          <h2 id="results-heading">Classification Readout</h2>
+          <div class="meta-badge" id="latency-badge" hidden></div>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <span id="error-message"></span>
+          <button type="button" class="btn btn-ghost" id="retry-btn">Retry</button>
+        </div>
+
+        <div class="state-empty" id="results-empty">
+          <p class="empty-title">Awaiting image</p>
+          <p class="empty-copy">
+            Upload any JPG, PNG, or WEBP bird photograph. All preprocessing and EfficientNet-B2
+            inference runs locally on your machine.
+          </p>
+        </div>
+
+        <div class="state-loading" id="results-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Classifying plumage &amp; features&hellip;</p>
+        </div>
+
+        <div class="results-content" id="results-content" hidden>
+          <div class="top-match">
+            <span class="eyebrow">Top Match</span>
+            <div class="top-match-row">
+              <h3 id="top-species-name">&mdash;</h3>
+              <span class="confidence-pill" id="top-confidence">0.0%</span>
+            </div>
+            <p class="raw-label" id="top-raw-label"></p>
+          </div>
+
+          <div class="candidates-header">
+            <span>Candidate Species</span>
+            <span>Confidence</span>
+          </div>
+          <ol class="predictions-list" id="predictions-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel species-panel" aria-labelledby="species-heading">
+      <div class="panel-header species-header">
+        <div>
+          <h2 id="species-heading">Supported Species Index</h2>
+          <p class="species-caption" id="species-count">Loading classes&hellip;</p>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="species-search"
+            placeholder="Filter species (e.g. kingfisher, owl, eagle)&hellip;"
+            aria-label="Filter supported bird species"
+          >
+        </div>
+      </div>
+
+      <div class="species-grid" id="species-grid" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

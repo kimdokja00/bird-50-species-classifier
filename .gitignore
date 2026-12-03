@@ -1,0 +1,22 @@
+# Excluded report files
+IEEE_Bird_Species_Report.pdf
+IEEE_Bird_Species_Report.tex
+IEEE_Bird_Species_Report.md
+IEEE_Bird_Species_Report.*
+
+# Packaged archives
+bird_species_50_package.zip
+*.zip
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
